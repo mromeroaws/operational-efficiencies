@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operational Efficiencies — Simple English Speaker Notes</title>
+<style>
+:root{--navy:#073763;--navy2:#0b4778;--orange:#f36b21;--ink:#102b46;--muted:#5b6d7d;--bg:#f3f6f9;--card:#fff;--line:#dbe4ec;--soft:#eaf2f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;padding:32px clamp(18px,5vw,64px);position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff20;border-radius:50%;right:-110px;top:-150px}
+.eyebrow{color:#ff9a5c;text-transform:uppercase;font-weight:800;letter-spacing:.12em;font-size:.78rem}
+h1{font-size:clamp(1.5rem,3vw,2.35rem);margin:.25rem 0 .4rem;line-height:1.15}
+header p{margin:0;color:#d8e7f4;max-width:850px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;padding:16px clamp(18px,5vw,64px);background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+button{border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--navy);color:white}
+button.secondary{background:#edf3f8;color:var(--navy);border:1px solid var(--line)}
+button.orange{background:var(--orange)}
+button:hover{filter:brightness(.97)}
+.status{margin-left:auto;align-self:center;font-size:.85rem;color:var(--muted)}
+main{max-width:1100px;margin:26px auto;padding:0 18px 50px}
+.intro{background:var(--soft);border-left:4px solid var(--orange);padding:18px 20px;border-radius:12px;margin-bottom:18px}
+.intro strong{color:var(--navy)}
+.section{background:var(--card);border:1px solid var(--line);border-radius:15px;margin:16px 0;overflow:hidden;box-shadow:0 4px 14px #183b5710}
+.section-head{display:flex;gap:14px;align-items:center;padding:18px 20px;background:#f8fafc;border-bottom:1px solid var(--line)}
+.num{width:38px;height:38px;border-radius:10px;background:var(--orange);color:white;display:grid;place-items:center;font-weight:800;flex-shrink:0}
+.section-head h2{font-size:1.1rem;margin:0;color:var(--navy)}
+.benefit{margin-left:auto;background:#fff4ec;border:1px solid #ffd4b8;color:#bd4e0e;border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:800;white-space:nowrap}
+.content{padding:20px}
+.speech{font-size:1.02rem;white-space:normal;outline:none}.speech ul{margin:.45rem 0 .8rem;padding-left:1.35rem}.speech li{margin:.48rem 0}.speech li strong{color:var(--navy)}.speech .lead{margin:0 0 .55rem}.speech .wrapup{margin:.65rem 0 0;font-weight:650;color:var(--navy)}
+.speech[contenteditable="true"]{background:#fffdf6;border:1px dashed #e5a36f;border-radius:8px;padding:12px}.speech[contenteditable="true"] ul{padding-left:1.5rem}
+.takeaway{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--soft);font-size:.92rem}
+.takeaway b{color:var(--navy)}
+.closing{background:var(--navy);color:white;padding:22px;border-radius:15px;margin-top:24px}
+.closing .benefit{display:inline-block;margin:0 0 12px}
+.closing-text{font-size:1.05rem;white-space:pre-wrap;outline:none}
+.closing-text[contenteditable="true"]{background:#163f64;border:1px dashed #8ab4d8;border-radius:8px;padding:12px}
+.future{border:2px solid #f6c39f}
+.future .section-head{background:#fff8f3}
+.small{color:var(--muted);font-size:.86rem}
+.editing-note{display:none;color:#8b4b1c;font-size:.86rem;margin:0 0 12px}
+body.editing .editing-note{display:block}
+body.presenting .toolbar{position:static}
+body.presenting header{padding-top:20px;padding-bottom:20px}
+body.presenting .section{box-shadow:none}
+body.presenting main{max-width:900px}
+@media(max-width:700px){.section-head{align-items:flex-start;flex-wrap:wrap}.benefit{margin-left:52px}.status{width:100%;margin:0}.toolbar{position:static}}
+@media print{.toolbar{display:none}body{background:white}.section,.closing{break-inside:avoid;box-shadow:none}header{print-color-adjust:exact;-webkit-print-color-adjust:exact}.benefit,.num,.closing{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Speaker Notes · Operational Efficiencies · Simple English</div>
+  <h1>Improving Marketing Capacity Through Process &amp; Technology</h1>
+  <p>A shorter, easy-to-say version of the presentation script, with each benefit highlighted.</p>
+</header>
+<div class="toolbar">
+  <button id="editBtn" class="orange" onclick="toggleEdit()">✏️ Edit text</button>
+  <button class="secondary" onclick="togglePresentation()">🎤 Presentation mode</button>
+  <button class="secondary" onclick="copySpeech()">📋 Copy full speech</button>
+  <button class="secondary" onclick="window.print()">🖨️ Print / Save PDF</button>
+  <button class="secondary" onclick="resetText()">↺ Reset original</button>
+  <span class="status" id="status">Your edits are saved automatically in this browser.</span>
+</div>
+<main>
+  <div class="intro">
+    <strong>Transition from the Pareto analysis</strong>
+    <div class="speech editable" data-key="transition">When we look at the data, one thing is clear: almost three-quarters of our requests are regular website edits or content updates.
+
+This gives us a chance to make our work easier, save time, and handle more work.</div>
+  </div>
+  <p class="editing-note">Edit mode is on — click directly into any speech text to revise it. Changes are saved automatically.</p>
+
+  <section class="section">
+    <div class="section-head"><div class="num">1</div><h2>Improve Website Requests &amp; Plan Ahead</h2><div class="benefit">BENEFIT: Standardize</div></div>
+    <div class="content">
+      <div class="speech editable" data-key="point1"><p class="lead">The first opportunity is to improve how website requests come in and how we handle them.</p>
+<ul>
+<li><strong>Improve the MRF form:</strong> add priority levels and simple request types, such as content updates, small website changes, new pages, technical issues, and larger improvements. This helps us understand each request and handle it in the best way.</li>
+<li><strong>Send requests to the right team:</strong> we could use the request type to send content work to the content team, technical issues to Jose and me, and bigger requests to Claudia and her team for review.</li>
+<li><strong>Plan ahead:</strong> ask business units to share their website changes at the start of each month or quarter.</li>
+<li><strong>Group similar updates:</strong> handle related changes together instead of one request at a time. This helps us plan better and reduce the number of separate requests.</li>
+</ul>
+<p class="wrapup">The goal is to plan ahead instead of always reacting to new requests.</p></div>
+      <div class="takeaway"><b>Key benefit:</b> Clearer requests, better planning, and less last-minute work.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div class="num">2</div><h2>Template Recurring Seminar/Event Changes</h2><div class="benefit">BENEFIT: Templates</div></div>
+    <div class="content">
+      <div class="speech editable" data-key="point2"><p class="lead">The second opportunity is to make regular seminar and event updates easier—for example, changes to dates, locations, instructors, cancellations, or registration links.</p>
+<ul>
+<li><strong>Use templates:</strong> follow the same steps each time instead of starting a new process for every update.</li>
+<li><strong>Use simple PDF forms:</strong> include the fields we need for each event so we get the right information from the start.</li>
+<li><strong>Follow up on missing details:</strong> send reminders and set due dates when information is still missing.</li>
+<li><strong>Save time:</strong> reduce missing details and extra emails.</li>
+</ul>
+<p class="wrapup">This could reduce the number of regular event requests sent to the web team.</p></div>
+      <div class="takeaway"><b>Key benefit:</b> Get the right information the first time and reduce emails and tickets.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div class="num">3</div><h2>Build Reusable Branded Assets</h2><div class="benefit">BENEFIT: Reusable assets</div></div>
+    <div class="content">
+      <div class="speech editable" data-key="point3"><p class="lead">The third opportunity is to create materials we can use again and again.</p>
+<ul>
+<li>Create approved templates for emails, social posts, presentations, flyers, and campaigns.</li>
+<li>Let teams use these templates instead of making everything from the beginning.</li>
+<li>Save time and keep our brand look consistent.</li>
+</ul>
+<p class="wrapup">This gives us more time for important projects instead of making the same materials over and over.</p></div>
+      <div class="takeaway"><b>Key benefit:</b> Make it once, use it many times, and keep our brand consistent.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div class="num">4</div><h2>Improve Request Quality &amp; Prioritization</h2><div class="benefit">BENEFIT: Prioritization</div></div>
+    <div class="content">
+      <div class="speech editable" data-key="point4"><p class="lead">The fourth opportunity is to improve request quality and decide what we should work on first.</p>
+<ul>
+<li>Make sure each request is clear and includes its goal, deadline, effort, and business value.</li>
+<li>Use this information to understand how important and urgent each request is.</li>
+<li>Decide more clearly what we should do first.</li>
+<li>Focus our time on the work that brings the most value to AWS.</li>
+</ul>
+<p class="wrapup">With better information, we can focus on the work that matters most.</p></div>
+      <div class="takeaway"><b>Key benefit:</b> Clear requests help us focus on the work with the greatest value.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div class="num">5</div><h2>Pilot a Distributed Content Author Program for Low-Risk Edits</h2><div class="benefit">BENEFIT: Content authors</div></div>
+    <div class="content">
+      <div class="speech editable" data-key="point5"><p class="lead">The fifth opportunity is to let more teams make simple website updates themselves.</p>
+<ul>
+<li><strong>Build on what we already have:</strong> Zulie supports Events; Peter and Tiffany support Codes and Standards; Carlos and Ryan support Magazine and Media, including monthly issues and article pages.</li>
+<li><strong>Fill the gap:</strong> Education does not yet have a trained person for simple website updates.</li>
+<li><strong>Train an owner:</strong> choose someone in Education, train them, and give them access for basic updates.</li>
+<li><strong>Keep control:</strong> set clear rules and keep web-team oversight. Bigger, technical, or complex changes stay with the web team.</li>
+</ul>
+<p class="wrapup">This helps teams take care of simple updates while the web team keeps quality and control.</p></div>
+      <div class="takeaway"><b>Key benefit:</b> Teams can make simple updates, while the web team keeps control of quality.</div>
+    </div>
+  </section>
+
+  <section class="section future">
+    <div class="section-head"><div class="num">6</div><h2>Future Opportunity: AI-Powered Website Automation &amp; AWS Digital Web Hub</h2><div class="benefit">BENEFIT: AI future</div></div>
+    <div class="content">
+      <div class="speech editable" data-key="point6"><p class="lead">Looking ahead, I also see a bigger opportunity with AI and automation.</p>
+<ul>
+<li><strong>Build the base:</strong> our move from BigQuery to Microsoft Fabric could help us create an AWS Digital Web Hub—a single place to see data from aws.org and our digital platforms.</li>
+<li><strong>Use AI to help us act:</strong> understand what is happening, find problems, and suggest what to do next—so we spend less time making reports and more time improving results.</li>
+<li><strong>Look at possible uses:</strong> website alerts, weekly reports, content and SEO checks, vendor tickets, improving conversions, and simple content updates.</li>
+<li><strong>Keep improving:</strong> review → find an issue → make a change → measure results → repeat.</li>
+<li><strong>Test before we launch:</strong> explore Microsoft Fabric, Copilot, and Sitecore tools with our teams and Perficient. Check security, test everything, and confirm it works.</li>
+</ul>
+<p class="wrapup">The goal is to see our digital work more clearly, make better decisions, automate repeat tasks, and keep improving our websites.</p></div>
+      <div class="takeaway"><b>Key benefit:</b> Use our data to make better decisions, save time, and keep improving.</div>
+    </div>
+  </section>
+
+  <div class="closing">
+    <div class="benefit">OVERALL BENEFIT: Increase capacity through a smarter operating model</div>
+    <div class="closing-text editable" data-key="closing">Overall, this is not just about getting fewer requests. It is about making our work easier and helping us handle more.
+
+We can give teams more ownership, use the same process, and make better use of technology. This will give the web team more time for bigger projects, new ideas, and improvements that make a real difference.
+
+These ideas come from the data and the way we work today. I think they are a good starting point for making things better.</div>
+  </div>
+  <div class="intro" style="margin-top:18px">
+    <strong>Final punchline</strong>
+    <div class="speech editable" data-key="punchline">The goal is to move from managing everything by hand to a smarter digital operation that uses data, saves time, and keeps getting better.</div>
+  </div>
+</main>
+<script>
+const originals = {};
+document.querySelectorAll('[data-key]').forEach(el=>{originals[el.dataset.key]=el.innerHTML;});
+let editing=false, presenting=false;
+function toggleEdit(){
+  editing=!editing; document.body.classList.toggle('editing',editing);
+  document.querySelectorAll('.editable').forEach(el=>el.contentEditable=editing?'true':'false');
+  document.getElementById('editBtn').textContent=editing?'✅ Done editing':'✏️ Edit text';
+  document.getElementById('status').textContent=editing?'Edit any speech text directly. Changes save automatically.':'Your edits are saved automatically in this browser.';
+}
+function togglePresentation(){
+  presenting=!presenting; document.body.classList.toggle('presenting',presenting);
+  document.getElementById('status').textContent=presenting?'Presentation mode is on. Use the browser zoom if needed.':'Your edits are saved automatically in this browser.';
+}
+document.querySelectorAll('[data-key]').forEach(el=>{
+  const saved=localStorage.getItem('speech_'+el.dataset.key);
+  if(saved!==null) el.innerHTML=saved;
+  el.addEventListener('input',()=>{localStorage.setItem('speech_'+el.dataset.key,el.innerHTML);document.getElementById('status').textContent='Saved';});
+});
+function copySpeech(){
+  const sections=[...document.querySelectorAll('.speech')].map(el=>el.innerText.trim());
+  const text=sections.join('\\n\\n');
+  navigator.clipboard.writeText(text).then(()=>{document.getElementById('status').textContent='Full speech copied to clipboard.';}).catch(()=>{document.getElementById('status').textContent='Clipboard unavailable. Select and copy the text manually.';});
+}
+function resetText(){
+  if(!confirm('Reset all text to the original version?'))return;
+  document.querySelectorAll('[data-key]').forEach(el=>{el.innerHTML=originals[el.dataset.key];localStorage.removeItem('speech_'+el.dataset.key);});
+  document.getElementById('status').textContent='Original text restored.';
+}
+</script>
+</body>
+</html>
